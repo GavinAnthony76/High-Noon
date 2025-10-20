@@ -1,0 +1,35 @@
+{
+  "name": "High Noon: Ultimate Showdown",
+  "short_name": "HighNoon",
+  "description": "Western quick-draw dueling game - Fast reflexes win the day!",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2b1810",
+  "theme_color": "#d4691f",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["games", "entertainment", "action"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Quick Match",
+      "short_name": "Quick",
+      "description": "Start a quick duel",
+      "url": "/?mode=quick"
+    }
+  ]
+}
