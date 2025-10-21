@@ -1,7 +1,7 @@
 /**
  * HIGH NOON: ULTIMATE SHOWDOWN
  * AAA-Quality Western Dueling Game
- * 
+ *
  * Features:
  * - Best of 3 rounds system
  * - Professional sound system with dynamic music
@@ -11,6 +11,15 @@
  * - Cinematic sequences and effects
  * - Responsive design and accessibility
  */
+
+// Register Service Worker for PWA
+if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+            .then(reg => console.log('Service Worker registered:', reg))
+            .catch(err => console.error('Service Worker registration failed:', err));
+    });
+}
 
 class AudioManager {
     constructor() {
@@ -49,30 +58,60 @@ class AudioManager {
 
     createGunshot() {
         if (!this.context) return;
-        
+
         const sound = () => {
-            const oscillator = this.context.createOscillator();
-            const gainNode = this.context.createGain();
-            const filterNode = this.context.createBiquadFilter();
-            
-            oscillator.connect(filterNode);
-            filterNode.connect(gainNode);
-            gainNode.connect(this.context.destination);
-            
-            oscillator.type = 'sawtooth';
-            oscillator.frequency.setValueAtTime(150, this.context.currentTime);
-            oscillator.frequency.exponentialRampToValueAtTime(50, this.context.currentTime + 0.1);
-            
-            filterNode.type = 'lowpass';
-            filterNode.frequency.setValueAtTime(800, this.context.currentTime);
-            
-            gainNode.gain.setValueAtTime(0.8 * this.volumes.sfx * this.volumes.master, this.context.currentTime);
-            gainNode.gain.exponentialRampToValueAtTime(0.01, this.context.currentTime + 0.3);
-            
-            oscillator.start();
-            oscillator.stop(this.context.currentTime + 0.3);
+            // Triple-layered gunshot for AAA quality
+            const now = this.context.currentTime;
+
+            // Layer 1: Deep bass explosion
+            const bass = this.context.createOscillator();
+            const bassGain = this.context.createGain();
+            bass.connect(bassGain);
+            bassGain.connect(this.context.destination);
+            bass.type = 'sawtooth';
+            bass.frequency.setValueAtTime(80, now);
+            bass.frequency.exponentialRampToValueAtTime(40, now + 0.08);
+            bassGain.gain.setValueAtTime(1.0 * this.volumes.sfx * this.volumes.master, now);
+            bassGain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+            bass.start(now);
+            bass.stop(now + 0.15);
+
+            // Layer 2: Mid-range crack
+            const crack = this.context.createOscillator();
+            const crackGain = this.context.createGain();
+            const crackFilter = this.context.createBiquadFilter();
+            crack.connect(crackFilter);
+            crackFilter.connect(crackGain);
+            crackGain.connect(this.context.destination);
+            crack.type = 'square';
+            crack.frequency.setValueAtTime(200, now);
+            crack.frequency.exponentialRampToValueAtTime(80, now + 0.1);
+            crackFilter.type = 'bandpass';
+            crackFilter.frequency.setValueAtTime(600, now);
+            crackGain.gain.setValueAtTime(0.6 * this.volumes.sfx * this.volumes.master, now);
+            crackGain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+            crack.start(now);
+            crack.stop(now + 0.2);
+
+            // Layer 3: High-frequency snap
+            const snap = this.context.createOscillator();
+            const snapGain = this.context.createGain();
+            snap.connect(snapGain);
+            snapGain.connect(this.context.destination);
+            snap.type = 'triangle';
+            snap.frequency.setValueAtTime(1200, now);
+            snap.frequency.exponentialRampToValueAtTime(300, now + 0.05);
+            snapGain.gain.setValueAtTime(0.4 * this.volumes.sfx * this.volumes.master, now);
+            snapGain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+            snap.start(now);
+            snap.stop(now + 0.1);
+
+            // Haptic feedback for mobile
+            if (navigator.vibrate) {
+                navigator.vibrate(100);
+            }
         };
-        
+
         this.sounds.set('gunshot', sound);
     }
 
