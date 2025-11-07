@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate High Noon Icons</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #2b1810;
+            color: #fff;
+        }
+        button {
+            background: #d4691f;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 8px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #b5581a;
+        }
+        #canvases {
+            margin-top: 20px;
+        }
+        canvas {
+            border: 2px solid #d4691f;
+            margin: 10px 0;
+            display: block;
+        }
+        .download-link {
+            display: inline-block;
+            margin: 10px 5px;
+            padding: 10px 20px;
+            background: #66bb6a;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .download-link:hover {
+            background: #57a95b;
+        }
+    </style>
+</head>
+<body>
+    <h1>🤠 High Noon Icon Generator</h1>
+    <p>Click the button below to generate PWA icons for High Noon.</p>
+    <button onclick="generateIcons()">Generate Icons</button>
+    <div id="canvases"></div>
+
+    <script>
+        function generateIcons() {
+            const sizes = [192, 512];
+            const container = document.getElementById('canvases');
+            container.innerHTML = '';
+
+            sizes.forEach(size => {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                // Western sunset gradient background
+                const gradient = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/1.5);
+                gradient.addColorStop(0, '#ff9a56');
+                gradient.addColorStop(0.5, '#d4691f');
+                gradient.addColorStop(1, '#2b1810');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, size, size);
+
+                // Sun
+                ctx.fillStyle = '#ffd700';
+                ctx.shadowColor = '#ff6b35';
+                ctx.shadowBlur = size * 0.1;
+                ctx.beginPath();
+                ctx.arc(size/2, size * 0.35, size * 0.15, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                // Ground/horizon
+                ctx.fillStyle = '#3d2817';
+                ctx.fillRect(0, size * 0.65, size, size * 0.35);
+
+                // Cactus silhouette (left)
+                ctx.fillStyle = '#1a0f08';
+                const cactusX = size * 0.25;
+                const cactusY = size * 0.5;
+                const cactusW = size * 0.08;
+                const cactusH = size * 0.35;
+
+                // Main trunk
+                ctx.fillRect(cactusX - cactusW/2, cactusY, cactusW, cactusH);
+
+                // Left arm
+                ctx.fillRect(cactusX - cactusW * 2, cactusY + cactusH * 0.3, cactusW * 0.7, cactusH * 0.2);
+                ctx.fillRect(cactusX - cactusW * 2, cactusY + cactusH * 0.15, cactusW * 0.7, cactusH * 0.15);
+
+                // Right arm
+                ctx.fillRect(cactusX + cactusW * 0.8, cactusY + cactusH * 0.4, cactusW * 0.7, cactusH * 0.25);
+                ctx.fillRect(cactusX + cactusW * 0.8, cactusY + cactusH * 0.2, cactusW * 0.7, cactusH * 0.2);
+
+                // Cowboy hat silhouette (right)
+                const hatX = size * 0.7;
+                const hatY = size * 0.55;
+                const hatW = size * 0.25;
+                const hatH = size * 0.08;
+
+                // Brim
+                ctx.beginPath();
+                ctx.ellipse(hatX, hatY + hatH, hatW/2, hatH/3, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Crown
+                ctx.fillRect(hatX - hatW/4, hatY - hatH * 1.5, hatW/2, hatH * 1.5);
+
+                // Top
+                ctx.beginPath();
+                ctx.arc(hatX, hatY - hatH * 1.5, hatW/4, 0, Math.PI, true);
+                ctx.fill();
+
+                // Title text
+                ctx.fillStyle = '#fff';
+                ctx.shadowColor = '#000';
+                ctx.shadowBlur = size * 0.02;
+                ctx.font = `bold ${size * 0.12}px "Georgia", serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('HIGH', size/2, size * 0.12);
+                ctx.fillText('NOON', size/2, size * 0.23);
+                ctx.shadowBlur = 0;
+
+                container.appendChild(canvas);
+
+                // Download link
+                const link = document.createElement('a');
+                link.href = canvas.toDataURL('image/png');
+                link.download = `icon-${size}.png`;
+                link.className = 'download-link';
+                link.textContent = `Download ${size}x${size} Icon`;
+                container.appendChild(link);
+                container.appendChild(document.createElement('br'));
+            });
+        }
+    </script>
+</body>
+</html>

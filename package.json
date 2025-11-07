@@ -1,0 +1,19 @@
+{
+  "name": "high-noon-showdown",
+  "version": "1.0.0",
+  "description": "Western quick-draw dueling PWA game",
+  "scripts": {
+    "dev": "npx http-server -p 8080 -o",
+    "start": "npx http-server -p 8080",
+    "serve": "npx http-server -p 8080 -c-1"
+  },
+  "keywords": [
+    "game",
+    "western",
+    "duel",
+    "pwa",
+    "mobile"
+  ],
+  "author": "",
+  "license": "MIT"
+}
